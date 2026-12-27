@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnimeFlow AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e33;--line:#344260;--muted:#aab6cf;--text:#f4f6ff;--a:#9caaff;--b:#c49aff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#28234d 0,#0b1020 48%);font:16px system-ui,sans-serif;color:var(--text)}
+main{max-width:900px;margin:auto;padding:25px 16px 50px}.brand{font-weight:850;font-size:23px;letter-spacing:.3px}.tag{font-size:12px;color:#dce0ff;background:#282e51;padding:6px 10px;border-radius:30px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:38px 0 10px}.muted{color:var(--muted);line-height:1.55}
+.panel{background:#151e33ed;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}
+label{display:block;font-weight:700;margin:12px 0 8px}textarea,select{width:100%;background:#0c1427;border:1px solid #394968;color:white;border-radius:11px;padding:13px;font:inherit}textarea{min-height:120px;resize:vertical;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:11px;padding:12px 16px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--a),var(--b));color:#10152a}.secondary{background:#283550;color:#fff;border:1px solid #455575}
+.scene{background:#10182b;border:1px solid #344260;border-radius:13px;padding:14px;margin-top:12px}.scene h3{margin:0 0 7px}.scene p{font-size:14px;color:#c8d0e2}.scene textarea{min-height:95px;font-size:14px}.pill{font-size:12px;color:#d7dcff;background:#293253;border-radius:30px;padding:5px 9px}
+footer{font-size:12px;color:#8794b1;margin-top:20px}@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body><main>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="brand">✦ AnimeFlow AI</div><span class="tag">CINEMATIC ANIME • FREE MVP</span></div>
+<h1>Turn your story into an anime storyboard.</h1>
+<p class="muted">Paste a short story. AnimeFlow splits it into scenes and creates visual prompts for each scene. This first version creates a storyboard—not finished AI images, narration, or an MP4 yet.</p>
+<section class="panel">
+<label for="story">Paste your story</label>
+<textarea id="story">A young student never gave up on his dreams. Every day, he worked hard to build a better future.</textarea>
+<div class="grid"><div><label for="style">Animation style</label><select id="style"><option>Cinematic anime</option><option>Japanese anime</option><option>Watercolour anime</option><option>3D cartoon</option></select></div><div><label for="format">Video format</label><select id="format"><option value="9:16">Instagram Reel (9:16)</option><option value="16:9">YouTube (16:9)</option><option value="1:1">Square (1:1)</option></select></div></div>
+<div class="actions"><button class="primary" id="make">Create storyboard</button><button class="secondary" id="example">Load example</button></div>
+</section>
+<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Your scenes</h2><span class="pill" id="number">0 scenes</span></div><div id="output"><p class="muted">Tap Create storyboard to begin.</p></div><div class="actions"><button class="primary" id="txt">Download storyboard</button><button class="secondary" id="json">Download project JSON</button></div></section>
+<section class="panel"><h2 style="margin-top:0">How to make the finished video</h2><ol class="muted"><li>Generate one image for every scene using its visual prompt.</li><li>Make narration from your script with a text-to-speech tool.</li><li>Combine images, narration, subtitles and music in a video editor.</li><li>Later, connect image, voice and video APIs through a secure backend. Never put secret API keys in this public website.</li></ol></section>
+<footer>AnimeFlow AI prototype. Your story is processed in this browser; no account or server is connected.</footer>
+</main>
+<script>
+let scenes=[];
+const el=id=>document.getElementById(id);
+function split(t){return (t.match(/[^.!?]+[.!?]?/g)||[]).map(x=>x.trim()).filter(Boolean)}
+function prompt(text,i,style,ratio){let actions=["A student sits beside a rainy window, thinking about the future","The same student studies at a desk under a warm lamp","The student keeps working through a difficult evening","The student watches the sunrise with renewed hope"];return `${style} illustration. ${actions[Math.min(i,3)]}. Story moment: "${text}". Keep the same original teenage student character in every scene: short dark hair, navy school jacket, simple backpack. Cinematic composition, expressive natural emotion, detailed environment, dramatic soft lighting, polished animation-film look. No words, no watermark. Aspect ratio ${ratio}.`}
+function render(){el("number").textContent=scenes.length+" scenes";el("output").innerHTML="";scenes.forEach((s,i)=>{let box=document.createElement("div");box.className="scene";let h=document.createElement("h3");h.textContent="Scene "+(i+1);let p=document.createElement("p");p.textContent="Narration: "+s.text;let l=document.createElement("label");l.textContent="Visual prompt";let ta=document.createElement("textarea");ta.value=s.prompt;ta.addEventListener("input",()=>s.prompt=ta.value);box.append(h,p,l,ta);el("output").append(box)})}
+el("make").onclick=()=>{let parts=split(el("story").value);if(!parts.length){alert("Paste a story first.");return}scenes=parts.slice(0,8).map((text,i)=>({text,prompt:prompt(text,i,el("style").value,el("format").value)}));render()};
+el("example").onclick=()=>el("story").value="A young student never gave up on his dreams. Every day, he worked hard, even when progress felt slow. One morning, he watched the sunrise and realised every small step mattered.";
+function save(name,data,type){let u=URL.createObjectURL(new Blob([data],{type}));let a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+el("txt").onclick=()=>{if(!scenes.length)return alert("Create a storyboard first.");save("animeflow-storyboard.txt",scenes.map((s,i)=>`SCENE ${i+1}\nNarration: ${s.text}\nVisual prompt: ${s.prompt}`).join("\n\n"),"text/plain")};
+el("json").onclick=()=>{if(!scenes.length)return alert("Create a storyboard first.");save("animeflow-project.json",JSON.stringify({style:el("style").value,format:el("format").value,scenes},null,2),"application/json")};
+el("make").click();
+</script></body></html>
