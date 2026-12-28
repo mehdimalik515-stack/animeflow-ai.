@@ -1,82 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AnimeFlow AI — Image Video Maker</title>
-<style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#090d1b,#18264a);color:#f4f6ff;font-family:system-ui,Arial,sans-serif}
-main{max-width:760px;margin:auto;padding:22px 15px 40px}.brand{font-weight:850;font-size:25px;letter-spacing:.4px}.tag{color:#9db2ff;font-size:12px;letter-spacing:2px;margin:6px 0 20px}
-h1{font-size:clamp(25px,6vw,38px);line-height:1.1;margin:12px 0}p{color:#bdc8e8;line-height:1.5}.panel{background:#151f38;border:1px solid #34466f;border-radius:18px;padding:17px;margin:16px 0}
-label{display:block;font-weight:650;margin:12px 0 7px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #50638e;background:#0b1428;color:white;font:inherit}
-textarea{min-height:95px;resize:vertical}button{border:0;border-radius:12px;padding:13px 16px;font-weight:750;font-size:15px;cursor:pointer;background:linear-gradient(100deg,#526dff,#a24bdb);color:white;width:100%;margin-top:12px}
-button.secondary{background:#263653;border:1px solid #50638e}.small{font-size:12px;color:#aebce0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#080d18;border:1px solid #43547a}.scene{min-width:0}.scene input{font-size:13px}.status{padding:10px;border-radius:10px;background:#0d1830;color:#c9d5ff;margin-top:12px;white-space:pre-wrap}
-canvas{width:100%;border-radius:12px;background:#05070d;margin-top:12px}.note{font-size:13px;color:#aebce0}
-@media(max-width:430px){.grid{grid-template-columns:1fr}main{padding:18px 12px}}
-</style>
-</head>
-<body>
-<main>
-<div class="brand">✦ AnimeFlow AI</div><div class="tag">CINEMATIC ANIME · IMAGE VIDEO MAKER</div>
-<h1>Turn your story into a 60-second anime video.</h1>
-<p>Add up to 6 anime images, write a caption for each scene, preview the slideshow, and export a video file. This prototype uses images you upload; it does not generate AI images automatically.</p>
-<section class="panel">
-<label for="title">Video title</label><input id="title" maxlength="70" value="A Dream Worth Chasing">
-<label for="story">Story / narration text</label><textarea id="story" placeholder="Write your short story or narration here...">A young student never gave up on his dreams. Every day, he worked hard to build a better future. Even when the road was difficult, he kept moving forward. One day, his effort brought him closer to his dream.</textarea>
-<p class="note">Add 2–6 images. Choose landscape images when possible. Each image will appear for an equal part of the 60-second video.</p>
-<div id="scenes" class="grid"></div>
-<label for="music">Optional background audio (MP3, WAV or other browser-supported audio)</label><input id="music" type="file" accept="audio/*">
-<button id="previewBtn" class="secondary">Preview 60-second video</button>
-<button id="exportBtn">Create and export video</button>
-<div id="status" class="status">Ready. Add at least 2 images to begin.</div>
-<canvas id="screen" width="1280" height="720"></canvas>
-<audio id="audio" hidden></audio>
-</section>
-<p class="note">Export format depends on your browser and is usually WebM. Keep this page open while the video is being created. On some phones, exporting a 60-second video may take time.</p>
-</main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnimeFlow AI</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090d1b;color:#f5f7ff;font:16px system-ui}main{max-width:850px;margin:auto;padding:20px 14px}.panel{background:#151d32;border:1px solid #34415e;border-radius:16px;padding:16px;margin:14px 0}.tag{color:#a9a0ff;letter-spacing:2px;font-size:12px}h1{font-size:clamp(27px,6vw,42px)}p,.small{color:#aab4d0;line-height:1.5}.small{font-size:13px}label{display:block;margin:12px 0 6px;font-weight:650}textarea,input{width:100%;background:#0c1428;color:white;border:1px solid #405071;border-radius:10px;padding:12px;font:inherit}textarea{min-height:130px}button{background:#8172ff;color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:700;margin:8px 6px 0 0}button.secondary{background:#263653}.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scene{background:#0c1428;border:1px solid #34415e;border-radius:12px;padding:11px;min-width:0}.scene img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#1c2944;border-radius:8px}.scene textarea{min-height:95px;font-size:13px}canvas{width:100%;height:auto;border-radius:10px;background:#101a31}.status{background:#0c1428;border-radius:9px;padding:10px;margin-top:12px}@media(max-width:550px){.scenes{grid-template-columns:1fr}}</style></head><body><main>
+<div><b>✦ AnimeFlow AI</b><div class="tag">CINEMATIC ANIME • STORY TO VIDEO</div></div><h1>Turn your story into a 60-second anime video.</h1><p>Paste a story. Create scenes, add images, preview and export a video.</p>
+<section class="panel"><label>Video title</label><input id="title" value="A Dream Worth Chasing"><label>Your story</label><textarea id="story">A young student never gave up on his dreams. Every day, he worked hard to build a better future. Even when the road was difficult, he kept moving forward. One day, his effort brought him closer to his dream.</textarea><label>Main character (keep consistent)</label><input id="character" value="A teenage student with short dark hair, expressive brown eyes, and a simple navy school jacket"><label>Visual style</label><input id="style" value="Cinematic 2D anime film still, expressive eyes, detailed background, soft dramatic lighting"><button id="make">Create my scenes</button><p class="small">This prototype creates scene prompts. AI images are not generated automatically yet.</p></section>
+<section class="panel" id="work" hidden><h2>Your anime scenes</h2><p class="small">Add one image to each scene. Copy each prompt into an image-generation service when available.</p><div class="scenes" id="scenes"></div><button class="secondary" id="preview">Preview video</button><button id="export">Create and export 60-second video</button><div class="status" id="status">Add at least two images.</div><canvas id="screen" width="1280" height="720"></canvas></section>
+<section class="panel"><h3>What this version does</h3><p>Splits your story into scenes, writes consistent cinematic prompts, lets you add images, and exports a 60-second video. Automatic AI image generation and AI voice need external services and are not connected yet.</p><p class="small">Keep this page open during export. Your browser may export WebM instead of MP4.</p></section></main>
 <script>
-const sceneBox=document.getElementById('scenes'),statusBox=document.getElementById('status'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d');
-const slots=[];
-for(let i=0;i<6;i++){
- const wrap=document.createElement('div');wrap.className='scene';
- const label=document.createElement('label');label.textContent='Scene '+(i+1)+' image';
- const file=document.createElement('input');file.type='file';file.accept='image/*';
- const img=document.createElement('img');img.className='preview';img.alt='Scene '+(i+1)+' preview';
- const cap=document.createElement('input');cap.placeholder='Scene '+(i+1)+' subtitle';cap.value=['A dream begins...','One step at a time.','The road is not easy.','Keep believing.','Hard work changes everything.','Never give up.'][i];
- file.addEventListener('change',()=>{if(file.files[0]){img.src=URL.createObjectURL(file.files[0]);}});
- wrap.append(label,file,img,cap);sceneBox.append(wrap);slots.push({file,img,cap});
-}
-function chosen(){return slots.filter(s=>s.file.files&&s.file.files[0]);}
-function setStatus(t){statusBox.textContent=t;}
-function drawCover(image){const cw=canvas.width,ch=canvas.height,scale=Math.max(cw/image.width,ch/image.height),w=image.width*scale,h=image.height*scale;ctx.drawImage(image,(cw-w)/2,(ch-h)/2,w,h);}
-function drawScene(index,withCaption=true){
- const list=chosen(),item=list[index%list.length],im=item.img;
- ctx.fillStyle='#080d18';ctx.fillRect(0,0,canvas.width,canvas.height);
- if(im.complete&&im.naturalWidth)drawCover(im);
- const grad=ctx.createLinearGradient(0,canvas.height*.55,0,canvas.height);grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(1,'rgba(0,0,0,.85)');ctx.fillStyle=grad;ctx.fillRect(0,0,canvas.width,canvas.height);
- if(withCaption){const caption=item.cap.value.trim();ctx.textAlign='center';ctx.fillStyle='white';ctx.shadowColor='black';ctx.shadowBlur=8;ctx.font='bold 42px Arial';wrapText(caption,canvas.width/2,canvas.height-105,canvas.width-150,52);ctx.shadowBlur=0;}
-}
-function wrapText(text,x,y,maxWidth,lineHeight){const words=text.split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test;}if(line)lines.push(line);lines.slice(-2).forEach((l,i)=>ctx.fillText(l,x,y+(i-(Math.min(lines.length,2)-1))*lineHeight));}
-function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
-let previewTimer=null;
-document.getElementById('previewBtn').onclick=async()=>{const list=chosen();if(list.length<2){setStatus('Please add at least 2 images first.');return;}clearInterval(previewTimer);let i=0;drawScene(i);previewTimer=setInterval(()=>{i=(i+1)%list.length;drawScene(i)},Math.round(60000/list.length));setStatus('Preview running. Each image is shown for about '+Math.round(60/list.length)+' seconds.');};
-document.getElementById('exportBtn').onclick=async()=>{
- const list=chosen();if(list.length<2){setStatus('Please add at least 2 images first.');return;}
- if(!window.MediaRecorder||!canvas.captureStream){setStatus('Video export is not supported in this browser. Try the latest Chrome.');return;}
- clearInterval(previewTimer);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
- let stream=canvas.captureStream(24),audioEl=document.getElementById('audio'),audioStream=null;
- const musicFile=document.getElementById('music').files[0];
- if(musicFile){audioEl.src=URL.createObjectURL(musicFile);audioEl.loop=true;try{await audioEl.play();audioStream=audioEl.captureStream?audioEl.captureStream():null;if(audioStream)audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));}catch(e){setStatus('Audio could not start. Exporting without audio...');}}
- const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
- recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
- recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AnimeFlow-60-second-video.webm';document.body.appendChild(a);a.click();a.remove();setStatus('Video exported. Check your Downloads folder.');if(audioEl.src)audioEl.pause();};
- recorder.start();setStatus('Creating video... Keep this page open for 60 seconds.');
- const each=60000/list.length,start=Date.now();
- for(let i=0;i<list.length;i++){drawScene(i);await sleep(each);}
- const remaining=60000-(Date.now()-start);if(remaining>0)await sleep(remaining);
- recorder.stop();
-};
-drawScene(0);
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let scenes=[],pics=[];
+function make(){let s=$('story').value.trim().replace(/\\s+/g,' ');if(!s){$('status').textContent='Paste a story first.';return}let p=s.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[s];p=p.map(x=>x.trim()).filter(Boolean);if(p.length>6){let g=Array.from({length:6},()=>[]);p.forEach((x,i)=>g[Math.floor(i*6/p.length)].push(x));p=g.map(x=>x.join(' ')).filter(Boolean)}scenes=p;pics=Array(p.length).fill(null);$('scenes').innerHTML='';p.forEach((line,i)=>{let c=document.createElement('div');c.className='scene';let im=document.createElement('img');im.alt='Scene '+(i+1);let h=document.createElement('h3');h.textContent='Scene '+(i+1);let n=document.createElement('p');n.textContent=line;let f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{if(f.files[0]){let url=URL.createObjectURL(f.files[0]);pics[i]=new Image();pics[i].onload=()=>{im.src=url;status()};pics[i].src=url}};let t=document.createElement('textarea');t.readOnly=true;t.value=$('style').value+'. Keep the exact same main character in every scene: '+$('character').value+'. Scene '+(i+1)+': '+line;let b=document.createElement('button');b.className='secondary';b.textContent='Copy image prompt';b.onclick=()=>{t.select();document.execCommand('copy');b.textContent='Copied'};c.append(im,h,n,f,t,b);$('scenes').append(c)});$('work').hidden=false;status();$('work').scrollIntoView({behavior:'smooth'})}
+function chosen(){return pics.map((img,i)=>img?{img,i}:null).filter(Boolean)}function status(msg){$('status').textContent=msg||chosen().length+' of '+scenes.length+' images added. Add at least two.'}
+function draw(i){let c=$('screen'),x=c.getContext('2d'),a=chosen();x.fillStyle='#101a31';x.fillRect(0,0,1280,720);let z=a[i%a.length];if(z){let im=z.img,k=Math.max(1280/im.width,720/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(1280-w)/2,(720-h)/2,w,h)}x.fillStyle='rgba(0,0,0,.68)';x.fillRect(0,520,1280,200);x.fillStyle='white';x.textAlign='center';x.font='bold 36px Arial';let txt=scenes[z?z.i:0]||$('title').value;let words=txt.split(' '),line='',lines=[];words.forEach(w=>{let q=line?line+' '+w:w;if(x.measureText(q).width>1100&&line){lines.push(line);line=w}else line=q});if(line)lines.push(line);lines.slice(0,2).forEach((v,j)=>x.fillText(v,640,610+j*45));x.textAlign='left';x.font='bold 24px Arial';x.fillStyle='#d8d0ff';x.fillText($('title').value,50,60)}
+$('make').onclick=make;$('preview').onclick=async()=>{let a=chosen();if(a.length<2){status('Add at least two images first.');return}for(let i=0;i<a.length;i++){draw(i);await new Promise(r=>setTimeout(r,1200))}status('Preview finished.')};
+$('export').onclick=async()=>{let a=chosen(),c=$('screen');if(a.length<2){status('Add at least two images first.');return}if(!window.MediaRecorder||!c.captureStream){status('Video export is not supported in this browser. Try updated Chrome.');return}let mime=['video/mp4;codecs=h264','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){status('No supported video format found.');return}let rec=new MediaRecorder(c.captureStream(24),{mimeType:mime}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};let done=new Promise(r=>rec.onstop=r);rec.start();let each=60000/a.length,start=Date.now();for(let i=0;i<a.length;i++){draw(i);status('Creating video: scene '+(i+1)+' of '+a.length+'. Keep page open.');await new Promise(r=>setTimeout(r,each))}let left=60000-(Date.now()-start);if(left>0)await new Promise(r=>setTimeout(r,left));rec.stop();await done;let blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='animeflow-video.'+(mime.includes('mp4')?'mp4':'webm');link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status('Video exported. Check your Downloads folder.')};draw(0);
+</script></body></html>
